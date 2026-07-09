@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 360px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-text h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 4px;
+            background: #4ade80;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card-title {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 12px;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 4px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: white;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group input[type="color"] {
+            height: 36px;
+            padding: 4px;
+        }
+
+        /* Toggle Group */
+        .toggle-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active {
+            background: white;
+            color: #667eea;
+            border-color: white;
+        }
+
+        /* Buttons */
+        .btn-primary,
+        .btn-secondary {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 8px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 8px;
+        }
+
+        .info-box p {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        .info-box ul {
+            margin-left: 16px;
+            margin-top: 6px;
+        }
+
+        .info-box li {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 4px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-area">
+                <div class="logo-icon">🤖</div>
+                <div class="logo-text">
+                    <h2>AI Assistant</h2>
+                    <p>Your intelligent chat companion</p>
+                </div>
+            </div>
+            <div class="status" id="status">
+                <span class="status-dot"></span>
+                <span>Ready</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">⚙️ Settings</div>
+            <div class="form-group">
+                <label>Backend URL</label>
+                <input type="text" id="apiUrl" placeholder="http://localhost:8002">
+            </div>
+            <div class="form-group">
+                <label>Widget Title</label>
+                <input type="text" id="widgetTitle" placeholder="AI Assistant">
+            </div>
+            <div class="form-group">
+                <label>Accent Color</label>
+                <input type="color" id="widgetColor" value="#6C5CE7">
+            </div>
+            <div class="form-group">
+                <label>Position</label>
+                <div class="toggle-group" id="posToggle">
+                    <button class="toggle-btn" data-position="right">Right</button>
+                    <button class="toggle-btn" data-position="left">Left</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Theme</label>
+                <div class="toggle-group" id="themeToggle">
+                    <button class="toggle-btn" data-theme="dark">Dark</button>
+                    <button class="toggle-btn" data-theme="light">Light</button>
+                </div>
+            </div>
+            <button id="saveBtn" class="btn-primary">💾 Save Settings</button>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🎯 Quick Actions</div>
+            <button id="toggleWidgetBtn" class="btn-secondary">🔘 Show/Hide Widget</button>
+            <button id="askAboutPageBtn" class="btn-secondary">❓ Ask About This Page</button>
+        </div>
+
+        <div class="info-box">
+            <p>💡 <strong>Pro Tips</strong></p>
+            <ul>
+                <li>Widget works on every website you visit</li>
+                <li>Ask questions about any webpage content</li>
+                <li>Settings sync across your devices</li>
+                <li>Click the widget bubble to open chat</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            AI Chatbot Assistant v1.0
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>
